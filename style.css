@@ -1,0 +1,226 @@
+/* ===== BASE ===== */
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #2c3e50, #1a252f);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ===== PAGE D'ACCUEIL ===== */
+
+.home {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #0f172a;
+  padding: 50px 60px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+}
+
+.home h1 {
+  color: #22c55e;
+  font-size: 42px;
+  margin-bottom: 20px;
+}
+
+.home p {
+  color: #e5e7eb;
+  font-size: 18px;
+  margin-bottom: 40px;
+}
+
+.play-button {
+  display: inline-block;
+  padding: 15px 35px;
+  font-size: 18px;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: white;
+  text-decoration: none;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.play-button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6);
+}
+
+.difficulty-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* ===== HEADER ===== */
+
+.game-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  background: linear-gradient(135deg, #020617, #1e293b);
+  padding: 15px 0;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+  z-index: 1000;
+}
+
+.header-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.game-title {
+  font-size: 24px;
+  font-weight: bold;
+  color: #22c55e;
+}
+
+.game-score {
+  font-size: 20px;
+  color: #e5e7eb;
+}
+
+/* ===== BOARD ===== */
+
+.game-board {
+  margin: 120px auto 40px auto;
+  padding: 30px;
+  background: #0f172a;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 20px;
+  max-width: 1400px;
+}
+
+/* ===== CARDS ===== */
+
+.game-board .card {
+  aspect-ratio: 3 / 4;
+  border-radius: 15px;
+  overflow: hidden;
+  background: linear-gradient(145deg, #1e293b, #020617);
+  box-shadow:
+    0 8px 15px rgba(0, 0, 0, 0.4),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.game-board .card:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow:
+    0 15px 30px rgba(0, 0, 0, 0.6),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.1);
+}
+
+.game-board .card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ===== BOUTON RESTART ===== */
+
+.restart {
+  margin-top: 20px;
+  padding: 12px 25px;
+  font-size: 16px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: white;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.restart:hover {
+  transform: scale(1.1);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6);
+}
+
+h2 {
+  color: #22c55e;
+  text-align: center;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 768px) {
+  .header-content {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .game-title {
+    font-size: 20px;
+  }
+
+  .game-score {
+    font-size: 18px;
+  }
+
+  .game-board {
+    padding: 20px;
+    gap: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .home {
+    width: 90%;
+    padding: 40px 30px;
+  }
+
+  .home h1 {
+    font-size: 32px;
+  }
+}
+
+/* ===== SCOREBOARD ===== */
+
+.scoreboard {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  background: #0f172a;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+}
+
+.scoreboard th,
+.scoreboard td {
+  padding: 15px;
+  text-align: center;
+  border-bottom: 1px solid #1e293b;
+}
+
+.scoreboard th {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: white;
+  font-weight: bold;
+}
+
+.scoreboard td {
+  color: #e5e7eb;
+}
+
+.scoreboard tr:hover {
+  background: #1e293b;
+}
+
