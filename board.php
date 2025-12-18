@@ -44,39 +44,56 @@
                 unset($_SESSION['deck']);
                 unset($_SESSION['turn']);
                 unset($_SESSION['score']);
-                $_SESSION['pairs'] = 4;
-                $_SESSION['difficulty'] = 'easy';
+                if (!isset($_SESSION['deck'])) {
+                    $deck = [];
+                    $pairs = $_SESSION['pairs'] = 4;
+                    for ($i = 1; $i <= $pairs; $i++) {
+                        $imagePath = "./assets/card" . $i . ".png";
+                        $deck[] = new Card($i * 2 - 1, $imagePath);
+                        $deck[] = new Card($i * 2, $imagePath);
+                    }
+                    shuffle($deck);
+                    $_SESSION['deck'] = $deck;
+                    $_SESSION['turn'] = true;
+                };
             } elseif ($_POST['difficulty'] === 'medium') {
                 unset($_SESSION['deck']);
                 unset($_SESSION['turn']);
                 unset($_SESSION['score']);
-                $_SESSION['pairs'] = 8;
-                $_SESSION['difficulty'] = 'medium';
+                if (!isset($_SESSION['deck'])) {
+                    $deck = [];
+                    $pairs = $_SESSION['pairs'] = 8;
+                    for ($i = 1; $i <= $pairs; $i++) {
+                        $imagePath = "./assets/card" . $i . ".png";
+                        $deck[] = new Card($i * 2 - 1, $imagePath);
+                        $deck[] = new Card($i * 2, $imagePath);
+                    }
+                    shuffle($deck);
+                    $_SESSION['deck'] = $deck;
+                    $_SESSION['turn'] = true;
+                };
             } elseif ($_POST['difficulty'] === 'hard') {
                 unset($_SESSION['deck']);
                 unset($_SESSION['turn']);
                 unset($_SESSION['score']);
-                $_SESSION['pairs'] = 16;
-                $_SESSION['difficulty'] = 'hard';
+                if (!isset($_SESSION['deck'])) {
+                    $deck = [];
+                    $pairs = $_SESSION['pairs'] = 16;
+                    for ($i = 1; $i <= $pairs; $i++) {
+                        $imagePath = "./assets/card" . $i . ".png";
+                        $deck[] = new Card($i * 2 - 1, $imagePath);
+                        $deck[] = new Card($i * 2, $imagePath);
+                    }
+                    shuffle($deck);
+                    $_SESSION['deck'] = $deck;
+                    $_SESSION['turn'] = true;
+                };
             }
         }
 
         if (!isset($_SESSION['score'])) {
             $_SESSION['score'] = 0;
         }
-
-        if (!isset($_SESSION['deck'])) {
-            $deck = [];
-            $pairs = $_SESSION['pairs'] ?? 8;
-            for ($i = 1; $i <= $pairs; $i++) {
-                $imagePath = "./assets/card" . $i . ".png";
-                $deck[] = new Card($i * 2 - 1, $imagePath);
-                $deck[] = new Card($i * 2, $imagePath);
-            }
-            shuffle($deck);
-            $_SESSION['deck'] = $deck;
-            $_SESSION['turn'] = true;
-        };
         $allMatched = true;
         $deck = ($_SESSION['deck']);
         foreach ($deck as $card) {
