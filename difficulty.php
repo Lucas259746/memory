@@ -9,7 +9,21 @@
 </head>
 
 <body>
+    <?php
 
+    session_start();
+    unset($_SESSION['deck']);
+    unset($_SESSION['turn']);
+    unset($_SESSION['score']);
+
+    if (isset($_POST['difficulty'])) {
+        $_SESSION['difficulty'] = $_POST['difficulty'];
+        header('Location: board.php');
+        exit;
+    }
+
+
+    ?>
     <header class="game-header">
         <div class="header-content">
             <span class="home-link"><a href="index.php">🏠 Accueil</a></span>
@@ -22,7 +36,7 @@
         <h1>🧠 Jeu de Memory</h1>
         <p>Choisissez une difficulté</p>
 
-        <form action="board.php" method="post" class="difficulty-menu">
+        <form method="post" class="difficulty-menu">
             <button type="submit" name="difficulty" value="easy" class="play-button">
                 Facile (4 paires)
             </button>
@@ -35,6 +49,7 @@
                 Difficile (16 paires)
             </button>
         </form>
+
     </div>
 
 </body>

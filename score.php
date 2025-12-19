@@ -4,9 +4,9 @@ session_start();
 /* Connexion à la base de données */
 try {
     $pdo = new PDO(
-        "mysql:host=localhost;dbname=lucas-rozotte_mediatheque;charset=utf8",
-        "lucas_rozotte",
-        "2!g8XkvkwPmZc*f0"
+        "mysql:host=localhost;dbname=memory;charset=utf8",
+        "root",
+        ""
     );
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 } catch (PDOException $e) {
