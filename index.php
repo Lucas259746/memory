@@ -1,30 +1,26 @@
 <?php
 session_start();
+require_once 'database.php';
 
-/* Connexion à la base de données */
-try {
-    $pdo = new PDO(
-        "mysql:host=localhost;dbname=memory;charset=utf8",
-        "root",
-        ""
-    );
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-} catch (PDOException $e) {
-    die("Erreur de connexion : " . $e->getMessage());
+/* Traitement de l'enregistrement du score */
+if (isset($_POST['saveScore'], $_POST['score'])) {
+    $score = filter_var($_POST['score'], FILTER_VALIDATE_INT);
+    $player_name = trim($_POST['playerName'] ?? ($_SESSION['player_name'] ?? ''));
+    $player_id = $_SESSION['player_id'] ?? null;
+
+    if ($score !== false && $score >= 0 && $player_name !== '') {
+        saveScore($player_id, $player_name, $score);
+        header("Location: score.php");
+        exit;
+    }
 }
 
-/* Traitement du formulaire */
 if (isset($_POST['player_name'])) {
     $player_name = trim($_POST['player_name']);
 
     if (!empty($player_name)) {
-        // Enregistrement du joueur
-        $stmt = $pdo->prepare("INSERT INTO player (player_name) VALUES (?)");
-        $stmt->execute([$player_name]);
-
-        // Stockage en session
         $_SESSION['player_name'] = $player_name;
-        $_SESSION['player_id'] = $pdo->lastInsertId();
+        $_SESSION['player_id'] = createPlayer($player_name);
 
         // Redirection vers la page de sélection de la difficulté
         header("Location: difficulty.php");

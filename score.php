@@ -1,22 +1,8 @@
 <?php
 session_start();
+require_once 'database.php';
 
-/* Connexion à la base de données */
-try {
-    $pdo = new PDO(
-        "mysql:host=localhost;dbname=memory;charset=utf8",
-        "root",
-        ""
-    );
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-} catch (PDOException $e) {
-    die("Erreur de connexion : " . $e->getMessage());
-}
-
-/* Récupération des scores */
-$stmt = $pdo->prepare("SELECT player_name, player_score, player_time FROM player WHERE player_score IS NOT NULL ORDER BY player_score DESC");
-$stmt->execute();
-$scores = $stmt->fetchAll(PDO::FETCH_ASSOC);
+$scores = getScores();
 ?>
 <!DOCTYPE html>
 <html lang="fr">

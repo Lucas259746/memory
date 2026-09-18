@@ -1,3 +1,25 @@
+<?php
+session_start();
+
+$pairsByDifficulty = [
+    'easy' => 4,
+    'medium' => 8,
+    'hard' => 16,
+];
+
+unset($_SESSION['deck']);
+unset($_SESSION['open_cards']);
+unset($_SESSION['pairs']);
+unset($_SESSION['score']);
+
+if (isset($_POST['difficulty']) && isset($pairsByDifficulty[$_POST['difficulty']])) {
+    $difficulty = $_POST['difficulty'];
+    $_SESSION['difficulty'] = $difficulty;
+    $_SESSION['pairs'] = $pairsByDifficulty[$difficulty];
+    header('Location: board.php?difficulty=' . urlencode($difficulty));
+    exit;
+}
+?>
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -9,21 +31,6 @@
 </head>
 
 <body>
-    <?php
-
-    session_start();
-    unset($_SESSION['deck']);
-    unset($_SESSION['turn']);
-    unset($_SESSION['score']);
-
-    if (isset($_POST['difficulty'])) {
-        $_SESSION['difficulty'] = $_POST['difficulty'];
-        header('Location: board.php');
-        exit;
-    }
-
-
-    ?>
     <header class="game-header">
         <div class="header-content">
             <span class="home-link"><a href="index.php">🏠 Accueil</a></span>
@@ -36,7 +43,7 @@
         <h1>🧠 Jeu de Memory</h1>
         <p>Choisissez une difficulté</p>
 
-        <form method="post" class="difficulty-menu">
+        <form method="post" action="difficulty.php" class="difficulty-menu">
             <button type="submit" name="difficulty" value="easy" class="play-button">
                 Facile (4 paires)
             </button>
